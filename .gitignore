@@ -1,0 +1,19 @@
+# Ignore new files by default; only these reviewed public assets are allowlisted.
+*
+!/.gitignore
+!/README.md
+!/start.html
+!/workspace-template.zip
+!/templates/
+!/docs/
+!/examples/
+!/tests/
+!/templates/answer.docx
+!/templates/transaction-list.xlsx
+!/docs/FIELD_GUIDE.md
+!/docs/VERIFICATION.md
+!/examples/README.md
+!/examples/bank_sample.pdf
+!/examples/securities_sample.csv
+!/examples/answer_source.txt
+!/tests/smoke.py
