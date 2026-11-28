@@ -45,7 +45,20 @@ with sync_playwright() as p:
     for k,v in {'case':'연습-01','court':'가상 법원','plaintiff':'연습 원고','defendant':'연습 피고','pa':'연습 주소 A','da':'연습 주소 B','phone':'연습 연락처','date':'연습 작성일','claim':'고객 확정 예시 A','reason':'고객 확정 예시 B'}.items(): page.fill('#'+k,v)
     page.check('#confirmed');page.pdf(path=str(out/'form.pdf'),prefer_css_page_size=True)
     assert '고객 확정 예시 B' in ''.join(pg.get_text() for pg in fitz.open(out/'form.pdf'))
+    # Load the shipped practice file and compare output to the shipped expected text.
+    page.locator('#fileInput').set_input_files(str(root/'examples/answer-form-demo.json'))
+    page.wait_for_function("document.getElementById('case').value.includes('실습용·제출 금지')")
+    assert not page.is_checked('#confirmed')
+    assert page.locator('#paper').inner_text().find('법원에 제출하지 마십시오.') >= 0
+    with page.expect_download() as dl: page.click('#saveText')
+    f=out/'demo-export.txt';dl.value.save_as(f)
+    assert f.read_text(encoding='utf-8').rstrip('\n') == (root/'examples/answer-form-expected.txt').read_text(encoding='utf-8-sig').rstrip('\n')
+    page.check('#confirmed');page.pdf(path=str(out/'practice.pdf'),prefer_css_page_size=True)
+    demo_pdf=fitz.open(out/'practice.pdf'); demo_text='\n'.join(pg.get_text() for pg in demo_pdf)
+    assert '1,200,000' in demo_text and '350,000' in demo_text and '제출 금지' in demo_text
+    assert '어떤 내용을 어디에 넣나요?' not in demo_text
+    page.click('#clear');assert page.input_value('#case')=='' and page.input_value('#reason')=='' and not page.is_checked('#confirmed')
     assert not errors and not network,(errors,network)
-    print('PASS: offline; blocked/short/multi-page/form; exact 90 rows; text & JSON save/load; no HTTP requests or JS exceptions. Long pages:',len(doc))
+    print('PASS: offline; blocked/short/multi-page/form; exact 90 rows; text & JSON save/load; packaged example exact; practice cleared; no HTTP requests or JS exceptions. Long pages:',len(doc))
     page.set_content(path.read_text(encoding="utf-8"));assert page.input_value('#whole')==''
     b.close()

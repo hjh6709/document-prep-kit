@@ -17,3 +17,11 @@
 !/examples/securities_sample.csv
 !/examples/answer_source.txt
 !/tests/smoke.py
+!/QUICK_START.txt
+!/docs/INPUT_GUIDE.md
+!/templates/work-session.txt
+!/examples/answer-form-demo.json
+!/examples/answer-form-expected.txt
+!/examples/answer-demo.docx
+!/examples/answer-demo.pdf
+!/examples/transaction-list-demo.xlsx
