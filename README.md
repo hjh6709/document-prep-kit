@@ -11,7 +11,7 @@ Windows에서 개발 도구 없이 고객이 확정한 글을 문서화하고 �
 - **[QUICK_START.txt](QUICK_START.txt)**: Windows 메모장에서도 바로 열 수 있는 현장 순서.
 - **[입력 위치별 상세 안내](docs/INPUT_GUIDE.md)**: 소장/원문/금융자료의 어떤 내용을 어떤 칸에 넣는지 설명합니다.
 - **[가상 실습](examples/README.md)**: 원문 → 답변서 DOCX/PDF, JSON 입력 → HTML 출력, 은행 PDF·증권 CSV → XLSX 전사 예시.
-- **[민사 답변서 HWP 수집 사본 및 입력 안내](templates/official-reference/README.md)**: 실제 HWP 바이너리와 출처·검증 범위. 고객이 받은 최신 공식 양식이 우선이며 현재 공식 서버 원본과의 바이트 대조는 미완료입니다.
+- **[민사 답변서 HWP 수집 사본 및 입력 안내](templates/official-reference/README.md)**: 실제 HWP 바이너리와 출처·검증 범위. 2026-11-28 사용자가 전자소송포털에서 직접 내려받았다고 제공한 HWP와 저장소 파일의 SHA-256이 일치합니다. 고객이 받은 법원 문서가 우선입니다.
 - 고객이 받은 공식 양식·기존 문서가 최우선입니다. 내부 메모와 선택용 표는 법원 제출용 문서가 아닙니다.
 
 ## Windows에서 시작 (Git 불필요)

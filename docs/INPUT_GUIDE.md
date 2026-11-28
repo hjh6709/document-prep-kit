@@ -105,7 +105,7 @@ v3.2: [인쇄 안내](PRINT_GUIDE.md) 및 `00_START_HERE.html`에서 Excel 실�
 
 ## 공식 참고 (확인: 2026-11-28)
 
-- 법원 공식 양식 목록: https://www.scourt.go.kr/nm/minwon/doc/ProDocList.work?pageIndex=32 — 목록에 [민사] 답변서가 있는 것을 확인했다. 공식 서버의 직접 다운로드는 실패했으나 공개 수집 저장소의 HWP 사본을 확보해 내부 구조와 해시를 확인했다. 현재 공식 배포본과 바이트 대조는 미완료다. [출처 및 검증 기록](../templates/official-reference/README.md).
+- 법원 공식 양식 목록: https://www.scourt.go.kr/nm/minwon/doc/ProDocList.work?pageIndex=32 — 목록에 [민사] 답변서가 있는 것을 확인했다. 공식 서버의 직접 다운로드는 실패했으나 공개 수집 저장소의 HWP 사본을 확보해 내부 구조와 해시를 확인했다. 2026-11-28 사용자가 전자소송포털에서 내려받았다고 제공한 HWP와 SHA-256 및 Git blob SHA-1이 일치했다. [출처 및 검증 기록](../templates/official-reference/README.md).
 - 전자소송포털: https://ecfs.scourt.go.kr/ — 고객의 실제 접수 화면은 방문 당일/제출 시 확인.
 - 생활법령정보(답변서 작성·제출): https://www.easylaw.go.kr/CSP/CnpClsMain.laf?ccfNo=5&cciNo=2&cnpClsNo=1&csmSeq=568
 - 민사소송법 제256·257조(기한): https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1018390811
