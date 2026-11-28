@@ -6,6 +6,7 @@ Windows에서 개발 도구 없이 고객이 확정한 글을 문서화하고 �
 
 - **[00_START_HERE.html](00_START_HERE.html)**: ZIP 압축 해제 후 로컬 Edge/Chrome에서 실행. 현재 ChatGPT 대화, Git, 개발 도구 없이 전체 작업 순서·양식·실습 결과를 확인할 수 있습니다.
 - **[거래표 무설치 편집기](transaction-print.html)**: Excel이 없어도 직접 입력/탭 구분 붙여넣기 후 원본 대조 및 A4 가로 PDF 출력.
+- **[범용 금융거래 정리표 개선판](templates/transaction-list-extended.xlsx)** / [가상 작성 예시](examples/transaction-list-extended-demo.xlsx): 은행과 증권사 이름을 직접 입력하며, 계좌별 입출금·매매·이체대조와 원본 ID를 구분하는 선택용 Excel 양식입니다. 사용안내 시트 참고. PDF 원본만으로 충분하면 작성하지 않습니다.
 - **[Excel 및 PDF 인쇄 안내](docs/PRINT_GUIDE.md)**: 자료량에 따라 인쇄 영역을 실제 마지막 행까지 설정. [실습 PDF](examples/transaction-print-demo.pdf) 4쪽은 HTML 출력 예시입니다.
 
 - **[QUICK_START.txt](QUICK_START.txt)**: Windows 메모장에서도 바로 열 수 있는 현장 순서.
@@ -19,7 +20,7 @@ Windows에서 개발 도구 없이 고객이 확정한 글을 문서화하고 �
 1. GitHub의 **Code → Download ZIP** 또는 배포 ZIP을 다운로드합니다. ZIP을 열기만 하지 말고 모두 압축 해제합니다.
 2. 파일 탐색기 주소창에 `%LOCALAPPDATA%`를 입력하고 Enter를 누릅니다. 그 아래에 고객이 접근할 수 있는 로컬 작업 폴더를 만듭니다. OneDrive 등 자동 동기화 경로는 피하고 고객과 저장 위치를 확인합니다.
 3. `workspace-template.zip`을 해당 로컬 위치에 풉니다. `CourtDocuments_Local` 아래에 작업 폴더가 생깁니다. 기존 작업이 있으면 새로운 이름의 폴더로 풀어 덮어쓰지 않습니다. **실제 자료를 Git 저장소 폴더나 USB에 저장하지 않습니다.**
-4. 한컴오피스가 있고 공식 양식이 필요한 경우 `templates/official-reference/21_answer.hwp`의 출처/한계를 확인하고 고객 로컬 폴더에 복사합니다. 자체 제작 `templates/answer.docx`가 필요하면 고객 작업 폴더의 `02_답변서`에 복사하여 편집합니다. 금융자료는 기관에서 받은 원본 그대로 고객 폴더에 저장합니다. `templates/transaction-list.xlsx`는 고객이 별도로 표 정리를 요청할 때만 복사합니다.
+4. 한컴오피스가 있고 공식 양식이 필요한 경우 `templates/official-reference/21_answer.hwp`의 출처/한계를 확인하고 고객 로컬 폴더에 복사합니다. 자체 제작 `templates/answer.docx`가 필요하면 고객 작업 폴더의 `02_답변서`에 복사하여 편집합니다. 금융자료는 기관에서 받은 원본 그대로 고객 폴더에 저장합니다. `templates/transaction-list-extended.xlsx`(범용 개선판) 또는 `templates/transaction-list.xlsx`(간단 양식)는 고객이 별도로 표 정리를 요청할 때만 복사합니다.
 5. Word/한글이 없고 확정 원문이 일반 텍스트라면 `start.html`을 Edge 또는 Chrome으로 엽니다. 인터넷에 게시하지 말고 압축을 푼 로컬 HTML을 직접 여세요. 원문 전체를 붙여넣고 비교 체크 후 PDF 인쇄를 누릅니다. 고객 작업 폴더에 PDF와 필요한 TXT를 직접 저장합니다. 인쇄 미리보기에서 A4, 세로, 머리글/바닥글 해제, 배율 100% 및 모든 페이지를 확인합니다. 브라우저 설정/정책에 따라 인쇄 기능은 다를 수 있습니다.
 6. `docs/FIELD_GUIDE.md`를 참고해 금융자료 발급 상태 및 누락을 확인하고 고객에게 실제 저장 위치를 안내합니다. 로그인, 인증, 전자서명, 제출은 고객 본인이 합니다.
 
