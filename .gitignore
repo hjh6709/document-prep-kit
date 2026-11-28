@@ -33,3 +33,12 @@
 !/docs/PRINT_GUIDE.md
 !/examples/transaction-print-demo.pdf
 !/tests/transaction_print_smoke.py
+
+!/templates/transaction-list-extended.xlsx
+!/examples/transaction-list-extended-demo.xlsx
+!/docs/FINANCIAL_GUIDE.md
+!/docs/PDF_CHECKLIST.md
+!/docs/COURT_GUIDE.md
+!/docs/AI_WORKFLOW.md
+!/prompts/
+!/prompts/transaction-organize.txt

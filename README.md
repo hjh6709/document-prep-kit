@@ -1,8 +1,12 @@
-# Document Prep Kit v3.2
+# Document Prep Kit v3.3
 
 Windows에서 개발 도구 없이 고객이 확정한 글을 문서화하고 금융자료를 정리하기 위한 오프라인 현장 보조 도구입니다. 법률 서비스, 금융기관 인증 자동화, 증거 선택, 전자소송 제출 기능은 제공하지 않습니다.
 
 ## 먼저 볼 파일
+
+- [금융기관별 발급 안내](docs/FINANCIAL_GUIDE.md) · [PDF 검수](docs/PDF_CHECKLIST.md) · [법원 문서 구분](docs/COURT_GUIDE.md)
+- [선택적 AI 처리 조건](docs/AI_WORKFLOW.md) · [작업 지시문](prompts/transaction-organize.txt). 원본 외부 업로드 금지, 로컬 우선. 실제 고객 계정/자료에서의 자동 변환은 미검증.
+- 최초 A4 분량(예: 20페이지)과 기존 AI 글 존재 여부, 고객 지정 자료 및 정리 범위 확인 후 시작. 원본 PDF만으로 충분하면 Excel 작업 생략.
 
 - **[00_START_HERE.html](00_START_HERE.html)**: ZIP 압축 해제 후 로컬 Edge/Chrome에서 실행. 현재 ChatGPT 대화, Git, 개발 도구 없이 전체 작업 순서·양식·실습 결과를 확인할 수 있습니다.
 - **[거래표 무설치 편집기](transaction-print.html)**: Excel이 없어도 직접 입력/탭 구분 붙여넣기 후 원본 대조 및 A4 가로 PDF 출력.
@@ -32,7 +36,7 @@ Windows에서 개발 도구 없이 고객이 확정한 글을 문서화하고 �
 git clone <공개-저장소-HTTPS-주소>
 ```
 
-고객 PC에서 git add / commit / push는 하지 않습니다. 실자료는 작업 폴더 밖으로 전송하지 않습니다. 운영자는 검증된 배포본(v3.1 ZIP 또는 해당 커밋)만 다운로드하도록 권장합니다.
+고객 PC에서 git add / commit / push는 하지 않습니다. 실자료는 작업 폴더 밖으로 전송하지 않습니다. 운영자는 최신 검토된 main ZIP 또는 해당 커밋만 다운로드하도록 권장합니다.
 
 ## 도구와 제한
 
