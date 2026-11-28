@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 import fitz,re,json,tempfile,os,shutil
 root=Path(__file__).resolve().parents[1]
 tmp=tempfile.TemporaryDirectory(prefix='document-kit-smoke-');out=Path(tmp.name)
-path=root/'start.html'
+path=root/'tools/answer-text.html'
 with sync_playwright() as p:
     exe=os.environ.get('CHROMIUM_PATH') or shutil.which('chromium')
     b=p.chromium.launch(headless=True, **({'executable_path':exe} if exe else {}))
@@ -46,13 +46,13 @@ with sync_playwright() as p:
     page.check('#confirmed');page.pdf(path=str(out/'form.pdf'),prefer_css_page_size=True)
     assert '고객 확정 예시 B' in ''.join(pg.get_text() for pg in fitz.open(out/'form.pdf'))
     # Load the shipped practice file and compare output to the shipped expected text.
-    page.locator('#fileInput').set_input_files(str(root/'examples/answer-form-demo.json'))
+    page.locator('#fileInput').set_input_files(str(root/'tests/fixtures/answer-form-demo.json'))
     page.wait_for_function("document.getElementById('case').value.includes('실습용·제출 금지')")
     assert not page.is_checked('#confirmed')
     assert page.locator('#paper').inner_text().find('법원에 제출하지 마십시오.') >= 0
     with page.expect_download() as dl: page.click('#saveText')
     f=out/'demo-export.txt';dl.value.save_as(f)
-    assert f.read_text(encoding='utf-8').rstrip('\n') == (root/'examples/answer-form-expected.txt').read_text(encoding='utf-8-sig').rstrip('\n')
+    assert f.read_text(encoding='utf-8').rstrip('\n') == (root/'tests/fixtures/answer-form-expected.txt').read_text(encoding='utf-8-sig').rstrip('\n')
     page.check('#confirmed');page.pdf(path=str(out/'practice.pdf'),prefer_css_page_size=True)
     demo_pdf=fitz.open(out/'practice.pdf'); demo_text='\n'.join(pg.get_text() for pg in demo_pdf)
     assert '1,200,000' in demo_text and '350,000' in demo_text and '제출 금지' in demo_text

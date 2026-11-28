@@ -6,9 +6,9 @@ root=Path(__file__).resolve().parents[1]
 with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
  out=Path(tmp); exe=os.environ.get('CHROMIUM_PATH') or shutil.which('chromium'); b=p.chromium.launch(headless=True,**({'executable_path':exe} if exe else {})); c=b.new_context(offline=True,accept_downloads=True); page=c.new_page(); errors=[];network=[];page.on('pageerror',lambda e:errors.append(str(e)));page.on('request',lambda r:network.append(r.url) if r.url.startswith(('http:','https:')) else None); page.on('dialog',lambda d:d.accept())
  try:
-  page.goto((root/'transaction-print.html').as_uri(),wait_until='load'); assert page.locator('#editorTable tbody tr').count()==1; mode='file://'
+  page.goto((root/'tools/transaction-print.html').as_uri(),wait_until='load'); assert page.locator('#editorTable tbody tr').count()==1; mode='file://'
  except Exception as e:
-  page.close();page=c.new_page();page.on('pageerror',lambda e:errors.append(str(e)));page.on('request',lambda r:network.append(r.url) if r.url.startswith(('http:','https:')) else None);page.on('dialog',lambda d:d.accept());page.set_content((root/'transaction-print.html').read_text(encoding='utf-8'));mode='set_content (local file access unavailable)'
+  page.close();page=c.new_page();page.on('pageerror',lambda e:errors.append(str(e)));page.on('request',lambda r:network.append(r.url) if r.url.startswith(('http:','https:')) else None);page.on('dialog',lambda d:d.accept());page.set_content((root/'tools/transaction-print.html').read_text(encoding='utf-8'));mode='set_content (local file access unavailable)'
  page.evaluate('()=>{window.__prints=0; window.print=()=>window.__prints++;return null}');page.click('#print');assert page.evaluate('window.__prints')==0
  page.pdf(path=str(out/'blocked.pdf'),prefer_css_page_size=True);assert '자료 입력 및 원본 대조' in fitz.open(out/'blocked.pdf')[0].get_text()
  combined=fitz.open()
