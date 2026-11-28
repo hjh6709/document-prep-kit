@@ -28,7 +28,7 @@
 
 ## 2. 답변서 양식 — 입력 위치 대응표
 
-법원에서 받은 양식이나 공식 서식을 우선한다. `templates/answer.docx`와 `start.html`은 자체 제작 서식 편집 보조 도구다. 청구의 취지·원인에 대한 법적 답변을 대신 생성하지 않는다.
+법원에서 받은 양식이나 공식 서식을 우선한다. 실제 HWP 수집 사본과 자체 양식의 차이 및 HWP 입력 위치는 [민사 답변서 HWP 안내](../templates/official-reference/README.md)를 확인한다. 주민등록번호는 공식 양식과 고객의 사건 안내에 따라 필요한 경우 고객이 직접 HWP 로컬 복사본에 입력한다. HTML/JSON에는 추가하지 않는다. `templates/answer.docx`와 `start.html`은 자체 제작 서식 편집 보조 도구다. 청구의 취지·원인에 대한 법적 답변을 대신 생성하지 않는다.
 
 | 항목(Word/HTML) | 어디에서 가져오는가 | 어떻게 입력하는가 |
 |---|---|---|
@@ -103,7 +103,7 @@
 
 ## 공식 참고 (확인: 2026-11-28)
 
-- 법원 공식 양식 목록: https://www.scourt.go.kr/nm/minwon/doc/ProDocList.work?pageIndex=32 — 목록에 [민사] 답변서가 있는 것은 확인했으나 HWP 파일 자체는 이 환경에서 다운로드/검증하지 못했다.
+- 법원 공식 양식 목록: https://www.scourt.go.kr/nm/minwon/doc/ProDocList.work?pageIndex=32 — 목록에 [민사] 답변서가 있는 것을 확인했다. 공식 서버의 직접 다운로드는 실패했으나 공개 수집 저장소의 HWP 사본을 확보해 내부 구조와 해시를 확인했다. 현재 공식 배포본과 바이트 대조는 미완료다. [출처 및 검증 기록](../templates/official-reference/README.md).
 - 전자소송포털: https://ecfs.scourt.go.kr/ — 고객의 실제 접수 화면은 방문 당일/제출 시 확인.
 - 생활법령정보(답변서 작성·제출): https://www.easylaw.go.kr/CSP/CnpClsMain.laf?ccfNo=5&cciNo=2&cnpClsNo=1&csmSeq=568
 - 민사소송법 제256·257조(기한): https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1018390811
