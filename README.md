@@ -1,8 +1,12 @@
-# Document Prep Kit v3.1.1
+# Document Prep Kit v3.2
 
 Windows에서 개발 도구 없이 고객이 확정한 글을 문서화하고 금융자료를 정리하기 위한 오프라인 현장 보조 도구입니다. 법률 서비스, 금융기관 인증 자동화, 증거 선택, 전자소송 제출 기능은 제공하지 않습니다.
 
 ## 먼저 볼 파일
+
+- **[00_START_HERE.html](00_START_HERE.html)**: ZIP 압축 해제 후 로컬 Edge/Chrome에서 실행. 현재 ChatGPT 대화, Git, 개발 도구 없이 전체 작업 순서·양식·실습 결과를 확인할 수 있습니다.
+- **[거래표 무설치 편집기](transaction-print.html)**: Excel이 없어도 직접 입력/탭 구분 붙여넣기 후 원본 대조 및 A4 가로 PDF 출력.
+- **[Excel 및 PDF 인쇄 안내](docs/PRINT_GUIDE.md)**: 자료량에 따라 인쇄 영역을 실제 마지막 행까지 설정. [실습 PDF](examples/transaction-print-demo.pdf) 4쪽은 HTML 출력 예시입니다.
 
 - **[QUICK_START.txt](QUICK_START.txt)**: Windows 메모장에서도 바로 열 수 있는 현장 순서.
 - **[입력 위치별 상세 안내](docs/INPUT_GUIDE.md)**: 소장/원문/금융자료의 어떤 내용을 어떤 칸에 넣는지 설명합니다.
@@ -33,7 +37,7 @@ git clone <공개-저장소-HTTPS-주소>
 
 - `start.html`: 단일 HTML, 외부 라이브러리와 외부 요청 없음, 저장소 API 및 자동 저장 기능 없음. 직접 입력한 텍스트만 처리하며 기존 Word/HWP 표·이미지·서식을 복원하지 않습니다. 편집 화면이 아닌 문서 본문만 인쇄하도록 구성했습니다. 원문 변경 후 확인 체크는 해제됩니다. 입력값은 탭에 존재하며 TXT/JSON 저장은 명시적 조작이 있어야 수행됩니다. JSON은 선택 기능이고 고객 개인정보를 포함할 수 있으므로 반드시 고객 PC에만 보관합니다. 브라우저/OS 확장 기능과 동기화까지 통제하는 보안 샌드박스는 아닙니다.
 - `templates/answer.docx`: A4, 상하 45/30 mm, 좌우 20 mm, 12pt 이상, 1.5줄 간격의 자체 제작 편집 양식입니다. 공식 법원 서식 원본이 아닙니다. 고객이 받은 법원 서식이 있으면 우선 사용합니다. 대괄호 안내 문구는 제출 전 모두 확인합니다.
-- `templates/transaction-list.xlsx`: 내부 관리용 빈 표. 계산·자동 분류·입증취지 작성 기능 없음. 자료현황/은행거래/증권거래를 분리했습니다. 금융기관 원본을 대체하지 않습니다.
+- `templates/transaction-list.xlsx`: 내부 관리용 빈 표. 계산·자동 분류·입증취지 작성 기능 없음. 자료현황/은행거래/증권거래/거래요약을 분리했습니다. 빈 양식의 고정 24행 인쇄 범위와 자동필터를 제거했습니다. 실제 마지막 행까지 인쇄 영역을 직접 지정하세요. 금융기관 원본을 대체하지 않습니다.
 - `workspace-template.zip`: 빈 자료 정리 폴더, 작업현황/인계메모 및 추가 발급 안내. 저장소 밖에서 풉니다.
 - `templates/work-session.txt`: 작업현황/인계메모의 별도 빈 양식. 고객 로컬 복사본만 작성합니다.
 - `QUICK_START.txt`, `docs/INPUT_GUIDE.md`: 입력 위치별 도움말 및 완료 예시 안내.
@@ -46,4 +50,4 @@ git clone <공개-저장소-HTTPS-주소>
 
 ## 개발자 테스트 (고객 PC에는 설치하지 않음)
 
-선택적으로 Python 가상환경에서 `pip install playwright pymupdf`와 `python -m playwright install chromium` 후 `python tests/smoke.py`로 가상 입력 기반 브라우저 테스트를 수행할 수 있습니다. 시스템 Chromium 경로를 지정할 때 `CHROMIUM_PATH` 환경 변수를 사용합니다. 임시 QA 결과는 공개 패키지에 포함하지 않습니다.
+선택적으로 Python 가상환경에서 `pip install playwright pymupdf`와 `python -m playwright install chromium` 후 `python tests/smoke.py` 및 `python tests/transaction_print_smoke.py`로 가상 입력 기반 브라우저 테스트를 수행할 수 있습니다. 시스템 Chromium 경로를 지정할 때 `CHROMIUM_PATH` 환경 변수를 사용합니다. 임시 QA 결과는 공개 패키지에 포함하지 않습니다.

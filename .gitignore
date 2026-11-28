@@ -28,3 +28,8 @@
 !/templates/official-reference/
 !/templates/official-reference/21_answer.hwp
 !/templates/official-reference/README.md
+!/00_START_HERE.html
+!/transaction-print.html
+!/docs/PRINT_GUIDE.md
+!/examples/transaction-print-demo.pdf
+!/tests/transaction_print_smoke.py

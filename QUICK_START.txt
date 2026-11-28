@@ -1,6 +1,6 @@
-﻿Document Prep Kit v3.1.1 | 현장 시작 안내
+﻿Document Prep Kit v3.2 | 현장 시작 안내
 
-1. ZIP 전체를 압축 해제합니다. Git, Python, Node, AI 확장 기능을 설치할 필요는 없습니다.
+1. ZIP 전체를 압축 해제하고 00_START_HERE.html을 Edge/Chrome으로 직접 엽니다. 이 파일에 전체 작업 절차 및 양식 바로가기가 있습니다. Git, Python, Node, AI 확장 기능을 설치할 필요는 없습니다.
 2. 탐색기 주소창에 %LOCALAPPDATA%를 입력합니다. 고객과 저장 위치를 정하고 workspace-template.zip을 저장소 밖의 로컬 폴더에 풉니다. 기존 작업과 이름이 겹치면 새 폴더로 풀어 주세요.
 3. 06_진행메모/작업현황_인계메모.txt를 열어 오늘 필요한 자료·기간·원문 위치를 확인합니다. 비밀번호 등은 기록하지 않습니다.
 4. 은행과 증권사에 고객이 직접 로그인하여 고객 지정 자료를 발급합니다. 공식발급본과 조회본은 다른 폴더에 원본 그대로 저장합니다.
@@ -20,6 +20,11 @@
 - examples/answer-form-expected.txt: HTML 결과 대조.
 - examples/transaction-list-demo.xlsx: 실제 가상 PDF·CSV의 행을 옮긴 예시.
 - docs/INPUT_GUIDE.md: 필드별 출처·입력 위치·검수 방법 (메모장 또는 GitHub에서 읽기).
+
+[거래표 PDF 출력]
+- Excel 사용: 5행부터 데이터 입력, 실제 마지막 행까지 인쇄 영역 선택. A4 가로 / 너비 1페이지 / 높이 자동 / 반복 행 1~4. Ctrl+P에서 마지막 거래까지 확인. 세부 설정은 docs/PRINT_GUIDE.md.
+- Excel 없음: transaction-print.html → 표 종류 선택 → 직접 입력 또는 열 순서대로 탭 구분 붙여넣기 → 원본 대조 체크 → PDF 인쇄. 고객 PC에만 JSON 백업 가능. 원본 PDF가 충분하면 표 제작 생략.
+- examples/transaction-print-demo.pdf: 4종의 가상 거래표 HTML 출력 예시(제출 금지).
 
 고객의 실제 파일은 Git 저장소/USB/외부 AI에 저장·업로드하지 마세요.
 도구는 서식 편집·기술 지원용입니다. 법률적 판단이나 증거 선택·전자소송 제출을 하지 않습니다.
