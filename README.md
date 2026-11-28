@@ -7,10 +7,10 @@
 **[전체 파일 다운로드 (ZIP)](https://github.com/hjh6709/document-prep-kit/archive/refs/heads/main.zip)**
 
 1. ZIP 파일의 압축을 모두 풉니다.
-2. `00_START_HERE.html`을 더블클릭합니다.
+2. 압축을 푼 폴더에서 `00_START_HERE.html`을 더블클릭합니다. GitHub에서 HTML 파일명을 누르면 코드가 표시되므로 ZIP을 먼저 받으세요.
 3. 화면에 표시된 순서대로 작업합니다.
 
-별도의 개발 프로그램이나 ChatGPT 로그인은 필요하지 않습니다.
+별도의 개발 프로그램이나 ChatGPT 로그인은 필요하지 않습니다. 시작 화면의 안내는 브라우저에서 바로 읽을 수 있습니다. Excel·HWP·TXT는 브라우저 안에서 편집하는 파일이 아닙니다. 다운로드하거나 Finder/파일 탐색기에서 해당 경로의 파일을 찾아 고객 작업 폴더에 복사한 후 Excel·한글·텍스트 편집기로 여세요.
 
 ## 작업 순서
 
