@@ -1,28 +1,46 @@
-# Document Prep Kit
+# 금융자료 정리 · PDF 출력 도구
 
-고객 PC에서 금융자료 발급, 필요한 거래내역 정리, 고객이 확정한 글의 PDF 변환을 지원하는 현장용 도구입니다. 답변서 내용 작성 대행, 증거 선택, 법률 판단 및 전자소송 접수는 하지 않습니다.
+은행이나 증권사의 거래내역을 발급받고, 필요한 경우 Excel로 정리하여 PDF로 저장하는 현장 작업용 자료입니다.
 
-## 시작
+## 바로 시작하기
 
-1. GitHub의 **Code → Download ZIP**을 누르고 압축을 모두 풉니다.
-2. **[00_START_HERE.html](00_START_HERE.html)**을 Edge/Chrome으로 엽니다. Git, Python, Node, AI 로그인은 필요 없습니다.
-3. 고객이 요청한 자료·기간·분량·완료 범위를 확인한 뒤 고객 로컬 폴더에서만 작업합니다.
+**[전체 파일 다운로드 (ZIP)](https://github.com/hjh6709/document-prep-kit/archive/refs/heads/main.zip)**
 
-## 필요한 경우에만 여는 파일
+1. ZIP 파일의 압축을 모두 풉니다.
+2. `00_START_HERE.html`을 더블클릭합니다.
+3. 화면에 표시된 순서대로 작업합니다.
 
-| 파일 | 용도 |
-|---|---|
-| [현장 작업 안내](docs/FIELD_GUIDE.md) | 확인 질문 → 자료 발급 → 정리 → PDF 검수·인계 |
-| [금융기관별 발급 안내](docs/FINANCIAL_GUIDE.md) | 공식 사이트 및 주말 발급 제한 대응 |
-| [범용 거래내역 Excel](templates/transaction-list-extended.xlsx) | 별도 거래표가 필요할 때만 사용 |
-| [범용 Excel 가상 작성 예시](examples/transaction-list-extended-demo.xlsx) | 사용법 참고. 제출 금지 |
-| [공식 민사 답변서 HWP](templates/official-reference/21_answer.hwp) | 빈 양식 제공. [출처 및 대조 기록](templates/official-reference/README.md) |
-| [현장·인계 메모](templates/work-session.txt) | 고객과 합의한 범위, 발급 상태, 남은 일 |
-| [선택적 AI 지시문](prompts/transaction-organize.txt) | 원본 업로드 금지. 현장 안내의 안전 조건 충족 시에만 |
-| [무설치 거래표](tools/transaction-print.html) / [무설치 일반 텍스트 출력](tools/answer-text.html) | Office가 없는 경우 보조 도구. 복잡한 표/문서 변환 불가 |
+별도의 개발 프로그램이나 ChatGPT 로그인은 필요하지 않습니다.
 
-금융기관이 이미 충분한 PDF를 발급하면 Excel로 다시 작성하지 않습니다. 실제 자료는 공개 저장소, 개인 USB, 외부 AI에 저장하지 않습니다. 고객이 직접 인증하며 원본은 변경하지 않습니다. 고객 PC의 Windows Excel 실제 PDF 출력, 금융기관 로그인/발급, 고객 계정의 AI 변환은 아직 검증하지 못했습니다.
+## 작업 순서
 
-## 개발 및 이전 버전
+| 순서 | 할 일 | 필요한 파일 |
+|---|---|---|
+| 1 | 고객이 원하는 자료, 기간, 분량 확인 | [현장 작업 안내](docs/FIELD_GUIDE.md) |
+| 2 | 은행·증권 거래내역 발급 및 저장 | [금융기관별 발급 방법](docs/FINANCIAL_GUIDE.md) |
+| 3 | 필요한 거래만 Excel로 정리 | [빈 양식](templates/transaction-list-extended.xlsx) · [작성 예시](examples/transaction-list-extended-demo.xlsx) |
+| 4 | PDF 출력, 원본 대조 및 고객 인계 | [인계 메모](templates/work-session.txt) |
 
-[테스트 안내 및 검증 기록](tests/README.md). 기존 기능·가상 문서·상세 매뉴얼의 이전 버전은 [정리 전 커밋 df16fc6](https://github.com/hjh6709/document-prep-kit/tree/df16fc6aa4aa1de01c3c54f8c6123b7106025c91)에서 그대로 확인할 수 있습니다. 이 커밋의 [전체 ZIP](https://github.com/hjh6709/document-prep-kit/archive/df16fc6aa4aa1de01c3c54f8c6123b7106025c91.zip)도 사용할 수 있습니다.
+금융기관에서 발급한 PDF만으로 충분하다면 3번은 건너뜁니다. 고객이 말한 A4 분량이 금융자료인지 별도 작성 문서인지 먼저 확인합니다.
+
+## 추가로 필요한 경우
+
+- [민사 답변서 공식 HWP 빈 양식](templates/official-reference/21_answer.hwp) — 고객이 직접 작성할 때 제공. [출처 및 검증](templates/official-reference/README.md)
+- [Excel 없이 거래표 만들기](tools/transaction-print.html) — 직접 입력 또는 탭 구분 데이터 붙여넣기 후 PDF 출력
+- [Word·한글 없이 일반 텍스트 출력](tools/answer-text.html) — 고객이 확정한 글만 입력. 복잡한 표나 이미지 변환은 지원하지 않음
+- [AI 거래내역 정리 지시문](prompts/transaction-organize.txt) — 가상 자료 또는 현장 안내의 안전 조건을 충족한 사본에만 사용
+
+## 작업할 때 주의할 사항
+
+고객이 직접 로그인하고 인증합니다. 발급 원본은 변경하지 않으며, 작업 파일은 저장소 밖 고객 PC의 로컬 폴더에 보관합니다. 실제 금융자료와 개인정보는 공개 저장소나 외부 AI에 올리지 않습니다.
+
+답변서 내용 작성 대행, 법률적 판단, 증거 선택, 전자소송 제출은 작업 범위에 포함하지 않습니다.
+
+<details>
+<summary>검증 범위 및 개발 참고</summary>
+
+기존 HTML 도구와 범용 Excel은 가상 자료로 검증했습니다. 실제 고객 PC의 Windows Excel 출력, 한컴 편집, 금융기관 발급 및 고객 계정 AI 변환은 현장에서 확인해야 합니다.
+
+[개발 테스트 안내](tests/README.md) · [정리 전 버전](https://github.com/hjh6709/document-prep-kit/tree/df16fc6aa4aa1de01c3c54f8c6123b7106025c91)
+
+</details>
